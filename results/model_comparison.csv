@@ -1,0 +1,4 @@
+Model,Precision,Recall,mAP50,mAP50-95,Inference_Time_ms,Model_Size_MB
+YOLOv8n,0.979,0.965,0.98,0.505,5.0,6.21
+YOLOv8s,0.981,0.972,0.987,0.54,9.1,21.48
+Faster R-CNN,0.8855,0.9475,0.9466,0.4609,54.67,158.15
