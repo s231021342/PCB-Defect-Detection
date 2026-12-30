@@ -79,3 +79,8 @@ Install the required dependencies:
 ## 10. Author
 
 PCB Defect Detection Project
+## 11. Faster R-CNN Model Weights
+
+Download the trained Faster R-CNN model:
+
+[Download faster_rcnn_final.pth](https://drive.google.com/file/d/1SLxqYPpmM-jlrwsHXFW7Iw8aJZIG2bTb/view?usp=sharing)
