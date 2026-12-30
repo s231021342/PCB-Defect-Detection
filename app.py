@@ -12,7 +12,7 @@ st.set_page_config(
     layout="wide"
 )
 
-MODEL_PATH = "/content/drive/MyDrive/PCB_Defect_Detection_Project/results/yolov8s/weights/best.pt"
+MODEL_PATH = "best.pt"
 
 @st.cache_resource
 def load_model():
