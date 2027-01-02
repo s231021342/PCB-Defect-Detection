@@ -10,127 +10,171 @@ from ultralytics import YOLO
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="PCB Vision AI | Defect Detection",
-    page_icon="🔍",
+    page_title="PCB Vision AI",
+    page_icon="🔬",
     layout="wide"
 )
 
 # --------------------------------------------------
-# CUSTOM DESIGN / APPEARANCE
+# PREMIUM DARK THEME
 # --------------------------------------------------
 
 st.markdown("""
 <style>
 
-/* Main background */
 .stApp {
-    background-color: #F4F7FB;
+    background: #080F1C;
+    color: #E5EDF7;
 }
 
-/* Main content spacing */
 .block-container {
+    max-width: 1350px;
     padding-top: 2rem;
     padding-bottom: 2rem;
-    max-width: 1250px;
 }
 
-/* Main heading */
-.main-title {
-    background: linear-gradient(120deg, #102A43, #176B87);
-    padding: 30px;
-    border-radius: 15px;
-    color: white;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 15px rgba(16, 42, 67, 0.12);
+header[data-testid="stHeader"] {
+    background: transparent;
 }
 
-.main-title h1 {
-    color: white;
-    font-size: 32px;
-    margin-bottom: 8px;
+h1, h2, h3, h4, p, label {
+    color: #E5EDF7;
+}
+
+.main-header {
+    background: linear-gradient(120deg, #101E35, #102F4C, #07566B);
+    padding: 36px;
+    border-radius: 18px;
+    border: 1px solid #1B526D;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 35px rgba(0, 180, 220, 0.08);
+}
+
+.eyebrow {
+    color: #42D6E9;
+    font-size: 12px;
+    letter-spacing: 3px;
     font-weight: 700;
 }
 
-.main-title p {
-    color: #DCEAF3;
+.main-header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 12px 0;
+}
+
+.main-header p {
+    color: #AFC5D9;
     font-size: 15px;
-    margin-bottom: 0;
 }
 
-/* Section headings */
-h2, h3 {
-    color: #163A59 !important;
-    font-weight: 650 !important;
+.section-label {
+    color: #46D7E8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
 }
 
-/* Sidebar */
+.panel {
+    background: linear-gradient(145deg, #111F32, #0D192A);
+    border: 1px solid #233B55;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.panel-title {
+    color: #F1F7FF;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.panel-subtitle {
+    color: #8FA9C1;
+    font-size: 13px;
+}
+
 section[data-testid="stSidebar"] {
-    background-color: #EAF1F8;
-    border-right: 1px solid #D5E0EB;
+    background: #0B1728;
+    border-right: 1px solid #1B3048;
 }
 
-/* Buttons */
+section[data-testid="stSidebar"] * {
+    color: #DDEAF7;
+}
+
+[data-testid="stMetric"] {
+    background: linear-gradient(145deg, #142943, #102238);
+    border: 1px solid #244866;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #A7C2D8;
+}
+
+[data-testid="stMetricValue"] {
+    color: #48D9E8;
+    font-weight: 800;
+}
+
 .stButton > button {
-    background: linear-gradient(120deg, #176B87, #1C86A8);
-    color: white;
+    background: linear-gradient(100deg, #087EAA, #16B8C5);
+    color: #FFFFFF;
     border: none;
-    border-radius: 9px;
-    padding: 10px 24px;
-    font-weight: 600;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 700;
+    min-height: 48px;
     transition: 0.2s;
 }
 
 .stButton > button:hover {
-    background: #102A43;
+    background: linear-gradient(100deg, #0996C8, #22D4DF);
     color: white;
     border: none;
+    box-shadow: 0 0 18px rgba(22, 184, 197, 0.25);
 }
 
-/* Upload box */
 [data-testid="stFileUploader"] {
-    background-color: white;
+    background: #111F32;
+    border: 1px dashed #287C9B;
+    border-radius: 14px;
     padding: 18px;
-    border: 1px dashed #8BAFC6;
-    border-radius: 12px;
 }
 
-/* Metric cards */
-[data-testid="stMetric"] {
-    background-color: white;
-    border: 1px solid #DCE5EF;
-    padding: 18px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(16, 42, 67, 0.05);
-}
-
-[data-testid="stMetricLabel"] {
-    color: #52677D;
-}
-
-[data-testid="stMetricValue"] {
-    color: #176B87;
-    font-weight: 700;
-}
-
-/* Images */
 [data-testid="stImage"] img {
-    border-radius: 10px;
-    border: 1px solid #DCE5EF;
+    border: 1px solid #29445D;
+    border-radius: 12px;
 }
 
-/* Dataframe */
 [data-testid="stDataFrame"] {
-    border: 1px solid #DCE5EF;
+    border: 1px solid #29445D;
     border-radius: 10px;
-    overflow: hidden;
 }
 
-/* Footer */
+div[data-baseweb="slider"] div[role="slider"] {
+    background: #28C4D4;
+}
+
+hr {
+    border-color: #233B55;
+}
+
 .footer {
     text-align: center;
-    color: #718096;
-    font-size: 13px;
-    padding: 20px 0 5px 0;
+    color: #718BA5;
+    font-size: 12px;
+    padding: 25px 0;
+    letter-spacing: 1px;
+}
+
+.stAlert {
+    border-radius: 12px;
 }
 
 </style>
@@ -149,102 +193,155 @@ def load_model():
 model = load_model()
 
 # --------------------------------------------------
+# SIDEBAR
+# --------------------------------------------------
+
+with st.sidebar:
+
+    st.markdown("## 🔬 PCB VISION AI")
+    st.caption("INTELLIGENT INSPECTION PLATFORM")
+
+    st.divider()
+
+    st.markdown("### ⚙️ INSPECTION SETTINGS")
+
+    confidence = st.slider(
+        "Confidence Threshold",
+        0.1,
+        1.0,
+        0.25,
+        0.05
+    )
+
+    st.divider()
+
+    st.markdown("### 🤖 MODEL INFORMATION")
+
+    st.info("YOLOv8s\n\nObject Detection Model")
+
+    st.markdown("### 📁 SUPPORTED FILES")
+    st.caption("JPG  •  JPEG  •  PNG")
+
+    st.divider()
+
+    st.caption("AI-POWERED PCB QUALITY INSPECTION")
+
+# --------------------------------------------------
 # HEADER
 # --------------------------------------------------
 
 st.markdown("""
-<div class="main-title">
+<div class="main-header">
+    <div class="eyebrow">INTELLIGENT MANUFACTURING • AI INSPECTION</div>
     <h1>PCB VISION AI</h1>
-    <p>AI-Based Printed Circuit Board Defect Detection and Classification</p>
-    <p>Automated PCB Inspection Powered by Deep Learning</p>
+    <p>Automated Printed Circuit Board Defect Detection and Classification</p>
+    <p>Advanced deep learning technology for accurate and efficient PCB inspection.</p>
 </div>
 """, unsafe_allow_html=True)
 
 # --------------------------------------------------
-# SIDEBAR SETTINGS
+# UPLOAD SECTION
 # --------------------------------------------------
 
-st.sidebar.markdown("## ⚙️ Detection Settings")
-st.sidebar.caption("Configure your inspection parameters")
+st.markdown('<div class="section-label">01 / IMAGE INPUT</div>',
+            unsafe_allow_html=True)
 
-confidence = st.sidebar.slider(
-    "Confidence Threshold",
-    0.1,
-    1.0,
-    0.25,
-    0.05
+st.markdown("## PCB Image Inspection")
+st.markdown(
+    '<p style="color:#8FA9C1;">Upload a circuit board image to begin automated defect analysis.</p>',
+    unsafe_allow_html=True
 )
-
-st.sidebar.divider()
-
-st.sidebar.markdown("### 🤖 AI Model")
-st.sidebar.info("YOLOv8s")
-
-st.sidebar.markdown("### 📁 Supported Formats")
-st.sidebar.write("JPG • JPEG • PNG")
-
-# --------------------------------------------------
-# IMAGE UPLOAD
-# --------------------------------------------------
-
-st.markdown("## 📤 PCB Image Inspection")
-st.write("Upload a PCB image to identify and classify possible defects.")
 
 uploaded_file = st.file_uploader(
-    "Choose a PCB image",
+    "Upload PCB Image",
     type=["jpg", "jpeg", "png"]
 )
+
+# --------------------------------------------------
+# INSPECTION
+# --------------------------------------------------
 
 if uploaded_file is not None:
 
     image = Image.open(uploaded_file).convert("RGB")
 
-    st.markdown("### Image Preview")
+    st.markdown('<div class="section-label">02 / VISUAL INSPECTION</div>',
+                unsafe_allow_html=True)
 
     col1, col2 = st.columns(2, gap="large")
 
     with col1:
-        st.markdown("#### Original PCB Image")
+        st.markdown("""
+        <div class="panel">
+            <div class="panel-title">Original Image</div>
+            <div class="panel-subtitle">Uploaded PCB sample</div>
+        </div>
+        """, unsafe_allow_html=True)
+
         st.image(image, use_container_width=True)
 
-    if st.button("🔍 Detect PCB Defects", use_container_width=True):
+    with col2:
+        st.markdown("""
+        <div class="panel">
+            <div class="panel-title">Detection Output</div>
+            <div class="panel-subtitle">AI-generated defect annotations</div>
+        </div>
+        """, unsafe_allow_html=True)
 
-        start_time = time.time()
+        if st.button("⚡ RUN DEFECT DETECTION", use_container_width=True):
 
-        results = model.predict(
-            source=image,
-            conf=confidence,
-            verbose=False
-        )
+            with st.spinner("Analysing PCB image using YOLOv8s..."):
 
-        inference_time = (time.time() - start_time) * 1000
+                start_time = time.time()
 
-        result = results[0]
-        annotated_image = result.plot()[:, :, ::-1]
+                results = model.predict(
+                    source=image,
+                    conf=confidence,
+                    verbose=False
+                )
 
+                inference_time = (time.time() - start_time) * 1000
+
+                result = results[0]
+                annotated_image = result.plot()[:, :, ::-1]
+
+            st.session_state["annotated_image"] = annotated_image
+            st.session_state["defect_result"] = result
+            st.session_state["inference_time"] = inference_time
+
+    if "annotated_image" in st.session_state:
         with col2:
-            st.markdown("#### Detection Results")
-            st.image(annotated_image, use_container_width=True)
+            st.image(
+                st.session_state["annotated_image"],
+                use_container_width=True
+            )
+
+        result = st.session_state["defect_result"]
+        inference_time = st.session_state["inference_time"]
 
         boxes = result.boxes
         defect_count = len(boxes)
 
         # ------------------------------------------
-        # DETECTION SUMMARY
+        # SUMMARY
         # ------------------------------------------
 
         st.divider()
-        st.markdown("## 📊 Detection Summary")
+
+        st.markdown('<div class="section-label">03 / ANALYSIS SUMMARY</div>',
+                    unsafe_allow_html=True)
+
+        st.markdown("## Inspection Performance")
 
         col1, col2 = st.columns(2, gap="large")
 
         col1.metric(
-            "Total Defects Detected",
+            "TOTAL DEFECTS DETECTED",
             defect_count
         )
 
         col2.metric(
-            "Inference Time",
+            "INFERENCE TIME",
             f"{inference_time:.2f} ms"
         )
 
@@ -254,8 +351,12 @@ if uploaded_file is not None:
 
         if defect_count > 0:
 
-            st.markdown("## 📋 Detected Defect Details")
-            st.write("The following defects were identified in the uploaded PCB image.")
+            st.divider()
+
+            st.markdown('<div class="section-label">04 / DEFECT CLASSIFICATION</div>',
+                        unsafe_allow_html=True)
+
+            st.markdown("## Detected Defect Details")
 
             defect_data = []
 
@@ -278,7 +379,14 @@ if uploaded_file is not None:
             st.success("No PCB defects detected!")
 
 else:
-    st.info("Please upload a PCB image to begin the inspection process.")
+    st.markdown("""
+    <div class="panel">
+        <div class="panel-title">Ready for Inspection</div>
+        <div class="panel-subtitle">
+            Upload a PCB image above to start the AI-powered inspection process.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 # --------------------------------------------------
 # FOOTER
@@ -288,8 +396,7 @@ st.divider()
 
 st.markdown("""
 <div class="footer">
-    <b>PCB VISION AI</b><br>
-    AI-Based PCB Defect Detection System<br>
-    Deep Learning Project | 2027
+    PCB VISION AI &nbsp; | &nbsp; DEEP LEARNING INSPECTION SYSTEM<br><br>
+    AI-BASED PRINTED CIRCUIT BOARD DEFECT DETECTION
 </div>
 """, unsafe_allow_html=True)
