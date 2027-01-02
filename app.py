@@ -91,7 +91,7 @@ if uploaded_file is not None:
                     "Confidence": f"{confidence_score:.2%}"
                 })
 
-            st.dataframe(defect_data, use_container_width=True)
+            st.dataframe(defect_data, width="stretch")
 
         else:
             st.success("No PCB defects detected!")
